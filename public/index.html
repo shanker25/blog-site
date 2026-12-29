@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Small Stories — a simple blog</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23d7663c'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23ffffff'%3Es.%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Small Stories home">
+      <span class="brand-mark">s.</span>
+      <span>small stories</span>
+    </a>
+    <div class="nav-right">
+      <span id="welcome" class="welcome"></span>
+      <button type="button" id="login-open" class="button button-quiet">Log in</button>
+      <button type="button" id="signup-open" class="button button-dark">Join the blog</button>
+      <button type="button" id="nav-write" class="button button-dark hidden">Write a story</button>
+      <button type="button" id="logout" class="button button-quiet hidden">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A CORNER OF THE INTERNET</p>
+        <h1>Good things<br>take a <em>few words.</em></h1>
+        <p class="hero-sub">A simple place to share what’s on your mind, and find a new perspective.</p>
+        <button type="button" id="hero-write" class="button button-dark">
+          <span id="hero-write-label">Write your first post</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="art-note">“Make a little<br>room for wonder.”</div>
+        <div class="art-line"></div>
+        <div class="art-caption">NOTES FROM THE EVERYDAY · VOL. 01</div>
+      </div>
+    </section>
+
+    <section class="feed-heading">
+      <div>
+        <p class="eyebrow">THE COMMUNITY</p>
+        <h2>Fresh from the page</h2>
+      </div>
+      <span class="feed-count" id="post-count">0 STORIES</span>
+    </section>
+    <section id="feed" class="feed" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <span class="brand-small">s.</span>
+    <span>Make room for a good story.</span>
+    <span>Small Stories · 2025</span>
+  </footer>
+
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+      <p class="eyebrow">YOUR CORNER AWAITS</p>
+      <h2 id="auth-title">Welcome back</h2>
+      <p class="modal-sub" id="auth-sub">Log in to join the conversation.</p>
+      <form id="auth-form">
+        <label id="name-wrap" class="hidden">
+          Your name
+          <input name="name" autocomplete="name" maxlength="80" placeholder="How should we call you?">
+        </label>
+        <label>
+          Email address
+          <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="128" placeholder="At least 6 characters">
+        </label>
+        <p id="auth-error" class="form-error" role="alert"></p>
+        <button type="submit" class="button button-dark full" id="auth-submit">Log in</button>
+      </form>
+      <p class="switch-auth">
+        <span id="switch-copy">New here?</span>
+        <button type="button" id="auth-switch" class="text-button">Create an account</button>
+      </p>
+    </div>
+  </div>
+
+  <div id="write-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="write-title">
+    <div class="modal-card write-card">
+      <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+      <p class="eyebrow" id="write-eyebrow">A NEW STORY</p>
+      <h2 id="write-title">Put it into words.</h2>
+      <form id="post-form">
+        <label>
+          Title
+          <input name="title" required maxlength="120" placeholder="Give your story a title">
+        </label>
+        <label>
+          Your story
+          <textarea name="content" required rows="8" maxlength="5000" placeholder="Start wherever you are…"></textarea>
+        </label>
+        <p id="post-error" class="form-error" role="alert"></p>
+        <button type="submit" id="post-submit" class="button button-dark full">
+          <span id="post-submit-label">Publish story</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card confirm-card">
+      <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+      <p class="eyebrow">DELETE STORY</p>
+      <h2 id="confirm-title">Let this story go?</h2>
+      <p class="modal-sub" id="confirm-copy">This will permanently remove this story and its comments.</p>
+      <div class="confirm-actions">
+        <button type="button" class="button button-quiet" data-close>Cancel</button>
+        <button type="button" id="confirm-delete" class="button button-danger">Delete story</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

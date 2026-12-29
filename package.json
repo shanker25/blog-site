@@ -1,0 +1,7 @@
+{
+  "name": "simple-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small blog app with accounts, posts, comments, and a REST API",
+  "scripts": { "start": "node server.js" }
+}
